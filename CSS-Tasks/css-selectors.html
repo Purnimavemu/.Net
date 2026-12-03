@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Information</title>
+
+    <style>
+        /* Universal selector */
+        * {
+            font-family: Arial;
+        }
+
+        /* Element selector */
+        p {
+            font-size: 16px;
+        }
+
+        /* ID selector */
+        #heading {
+            color: blue;
+            text-align: center;
+        }
+
+        /* Class selector */
+        .course {
+            color: green;
+        }
+
+        /* Grouping selector */
+        h1, p {
+            letter-spacing: 1px;
+        }
+
+        /* Descendant selector */
+        div p {
+            color: brown;
+        }
+
+        /* Child selector */
+        div > p {
+            font-weight: bold;
+        }
+
+        /* Adjacent sibling selector */
+        h2 + p {
+            background-color: lightyellow;
+        }
+
+        /* General sibling selector */
+        h2 ~ p {
+            font-style: italic;
+        }
+
+        /* Attribute selector */
+        input[type="text"] {
+            border: 2px solid blue;
+            padding: 5px;
+        }
+
+        /* Pseudo-class selectors */
+        button:hover {
+            background-color: green;
+            color: white;
+        }
+
+        input:focus {
+            background-color: lightyellow;
+        }
+
+        li:first-child {
+            color: red;
+        }
+
+        li:last-child {
+            color: purple;
+        }
+
+        li:nth-child(2) {
+            color: blue;
+        }
+
+        /* Pseudo-elements */
+        .description::first-letter {
+            font-size: 30px;
+            color: red;
+        }
+
+        .description::first-line {
+            font-weight: bold;
+        }
+
+        .course::before {
+            content: "Course: ";
+        }
+
+        a::after {
+            content: " (Click here)";
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">Course Information</h1>
+    <hr>
+
+    <h2 class="course">Web Development</h2>
+
+    <p class="description">
+        Web development is used to create websites.
+        HTML is used to create the structure of a webpage.
+        CSS is used to style the webpage.
+    </p>
+
+    <p>This course is suitable for beginners.</p>
+
+    <h2>Course List</h2>
+
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>SQL</li>
+    </ul>
+
+    <h2>Student Details</h2>
+
+    <div>
+        <p>Name: Purnima</p>
+
+        <section>
+            <p>Branch: Engineering</p>
+        </section>
+    </div>
+
+    <h2>Course Registration</h2>
+
+    <form>
+        <label>Student Name:</label>
+        <input type="text" placeholder="Enter name">
+
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" placeholder="Enter email">
+
+        <br><br>
+
+        <label>Course:</label>
+        <input type="text" placeholder="Enter course">
+
+        <br><br>
+
+        <button type="button">Register</button>
+        <button type="reset">Reset</button>
+    </form>
+
+    <br>
+
+    <a href="https://www.w3schools.com/css/">
+        Learn CSS
+    </a>
+
+</body>
+</html>
