@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container dashboard" id="dashboard" hidden>
+
+        <div class="avatar" id="avatar"></div>
+
+        <h1 id="welcome"></h1>
+
+        <p class="subtitle">
+            You have successfully logged in!
+        </p>
+
+        <div class="details">
+
+            <p>
+                <strong>Username:</strong>
+                <span id="displayUsername"></span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="displayEmail"></span>
+            </p>
+
+        </div>
+
+        <div id="notification"></div>
+
+        <button id="logout">Logout</button>
+
+        <button id="clearSession" class="secondary">
+            Clear Session Storage
+        </button>
+
+        <button id="clearData" class="danger">
+            Clear All Browser Storage Data
+        </button>
+
+    </div>
+
+    <script src="js/home.js"></script>
+
+</body>
+</html>
