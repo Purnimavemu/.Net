@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>User Management Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>User Management Dashboard</h1>
+            <p>Manage and explore user information</p>
+        </div>
+
+        <button id="refreshBtn">Refresh Data</button>
+    </header>
+
+    <main>
+
+        <!-- Statistics -->
+
+        <section class="statistics">
+
+            <div class="stat-card">
+                <p>Total Users</p>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Male Users</p>
+                <h2 id="maleUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Female Users</p>
+                <h2 id="femaleUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Departments</p>
+                <h2 id="totalDepartments">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Search, Filter and Sorting -->
+
+        <section class="controls">
+
+            <input type="search" id="search"
+                   placeholder="Search by first or last name">
+
+            <select id="genderFilter">
+                <option value="">All Genders</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <select id="ageFilter">
+                <option value="">All Ages</option>
+                <option value="above">Above 30</option>
+                <option value="below">Below 30</option>
+            </select>
+
+            <select id="departmentFilter">
+                <option value="">All Departments</option>
+            </select>
+
+            <select id="sort">
+                <option value="">Default Sorting</option>
+                <option value="nameAsc">Name A-Z</option>
+                <option value="nameDesc">Name Z-A</option>
+                <option value="ageAsc">Age Ascending</option>
+                <option value="ageDesc">Age Descending</option>
+            </select>
+
+            <button id="resetBtn">Reset Filters</button>
+
+        </section>
+
+
+        <!-- Loading and Error Messages -->
+
+        <p id="message" aria-live="polite"></p>
+
+        <p id="resultCount"></p>
+
+
+        <!-- Dynamic User Cards -->
+
+        <section id="userContainer"></section>
+
+
+        <!-- Pagination -->
+
+        <section class="pagination">
+
+            <button id="prevBtn">Previous</button>
+
+            <span id="pageNumber">Page 1</span>
+
+            <button id="nextBtn">Next</button>
+
+        </section>
+
+
+        <!-- Department Statistics -->
+
+        <section class="department-section">
+
+            <h2>Department-wise User Count</h2>
+
+            <div id="departmentStats"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- User Details Modal -->
+
+    <div id="modal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="close">
+                &times;
+            </button>
+
+            <h2>User Details</h2>
+
+            <div id="modalDetails"></div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <p>Developed by Purnima Vemu | .NET Training</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
