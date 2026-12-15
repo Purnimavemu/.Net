@@ -1,0 +1,36 @@
+.home {
+    padding: 40px 20px;
+    text-align: center;
+    min-height: 70vh;
+}
+
+h1 {
+    color: #284b63;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.about {
+    background-color: white;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+}
+
+.about h2 {
+    color: #284b63;
+}
+
+ul {
+    text-align: left;
+    width: fit-content;
+    margin: auto;
+}
+
+li {
+    padding: 6px;
+}
