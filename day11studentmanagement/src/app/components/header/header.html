@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a routerLink="/home" class="brand">
+      <span class="brand-badge">SM</span>
+      <span class="brand-text">
+        <strong>Student Management</strong>
+        <small>Nova Institute of Technology</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/students" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Students
+      </a>
+    </nav>
+  </div>
+</header>

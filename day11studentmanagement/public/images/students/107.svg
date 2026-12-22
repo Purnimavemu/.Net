@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Vikram Verma avatar">
+  <defs>
+    <linearGradient id="g107" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="28" fill="url(#g107)"/>
+  <circle cx="80" cy="60" r="28" fill="#ffffff" fill-opacity="0.92"/>
+  <path d="M28 140c4-28 24-44 52-44s48 16 52 44" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="80" y="69" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#047857">VV</text>
+</svg>

@@ -1,0 +1,29 @@
+<section class="container about-page">
+  <div class="about-hero">
+    <h1>About Nova Institute of Technology</h1>
+    <p>
+      Nova Institute of Technology (demo institution) is committed to nurturing technically
+      skilled, creative, and responsible engineers. Our Student Management Portal provides a
+      unified view of students across departments to simplify discovery and academic tracking.
+    </p>
+  </div>
+
+  <div class="highlights-grid">
+    @for (item of highlights; track item.title) {
+      <article class="highlight-card">
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+      </article>
+    }
+  </div>
+
+  <div class="routing-summary">
+    <h2>Routing Architecture in This Application</h2>
+    <ul>
+      <li><strong>Static Routes:</strong> <code>/home</code>, <code>/about</code>, and <code>/students</code></li>
+      <li><strong>Dynamic Routes:</strong> <code>/students/101</code>, <code>/students/102</code> (via <code>ActivatedRoute.paramMap</code>)</li>
+      <li><strong>Query Parameter Routes:</strong> <code>/students?department=CSE</code>, <code>/students?department=ECE</code>, <code>/students?department=IT</code></li>
+    </ul>
+    <a routerLink="/students" class="btn btn-primary">Explore Students</a>
+  </div>
+</section>

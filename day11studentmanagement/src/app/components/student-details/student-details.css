@@ -1,0 +1,163 @@
+.details-page {
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.breadcrumb {
+  margin-bottom: 1.25rem;
+}
+
+.back-link {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.details-card,
+.not-found-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.details-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.details-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+}
+
+.header-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.badges {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.badge.primary {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+.badge.neutral {
+  background-color: #f1f5f9;
+  color: var(--text-muted);
+}
+
+.header-info h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+}
+
+.dept-full {
+  margin: 0 0 0.65rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.bio {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-item {
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.value {
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.skills-section {
+  padding: 1.5rem 0;
+}
+
+.skills-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-chip {
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.not-found-card {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+.not-found-card h1 {
+  margin: 0 0 0.5rem;
+}
+
+.not-found-card p {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}

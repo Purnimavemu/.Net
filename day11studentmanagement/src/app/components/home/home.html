@@ -1,0 +1,44 @@
+<section class="hero">
+  <div class="container hero-card">
+    <span class="eyebrow">Angular Routing &amp; Reusable Components</span>
+    <h1>Welcome to the Student Management Portal</h1>
+    <p class="subtitle">
+      Explore student records across engineering departments with seamless navigation,
+      reusable student cards, dynamic detail pages, and query-parameter filtering — all
+      without page reloads.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/students" class="btn btn-primary">View All Students</a>
+      <a routerLink="/about" class="btn btn-outline">About Institution</a>
+    </div>
+  </div>
+</section>
+
+<section class="container stats-section">
+  <div class="stat-card">
+    <span class="stat-value">{{ totalStudents }}</span>
+    <span class="stat-label">Registered Students</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ departments.length }}</span>
+    <span class="stat-label">Departments</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">3</span>
+    <span class="stat-label">Routing Types Demonstrated</span>
+  </div>
+</section>
+
+<section class="container quick-section">
+  <h2>Browse by Department (Query Parameter Routes)</h2>
+  <p class="section-note">
+    Select a department below to navigate using <code>?department=...</code> query parameters.
+  </p>
+  <div class="dept-links">
+    @for (dept of departments; track dept) {
+      <a [routerLink]="['/students']" [queryParams]="{ department: dept }" class="dept-pill">
+        {{ dept }}
+      </a>
+    }
+  </div>
+</section>

@@ -1,0 +1,74 @@
+<section class="container details-page">
+  <div class="breadcrumb">
+    <a routerLink="/students" class="back-link">&larr; Back to All Students</a>
+  </div>
+
+  @if (student(); as s) {
+    <article class="details-card">
+      <header class="details-header">
+        <img [src]="s.imageUrl" [alt]="s.name + ' profile picture'" class="details-avatar" />
+        <div class="header-info">
+          <div class="badges">
+            <span class="badge primary">{{ s.department }}</span>
+            <span class="badge neutral">ID: {{ s.id }}</span>
+          </div>
+          <h1>{{ s.name }}</h1>
+          <p class="dept-full">{{ s.departmentFullName }}</p>
+          <p class="bio">{{ s.bio }}</p>
+        </div>
+      </header>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Roll Number</span>
+          <span class="value">{{ s.rollNumber }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Year &amp; Semester</span>
+          <span class="value">{{ s.year }} (Sem {{ s.semester }})</span>
+        </div>
+        <div class="info-item">
+          <span class="label">CGPA</span>
+          <span class="value">{{ s.cgpa }} / 10</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Email</span>
+          <span class="value">{{ s.email }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Phone</span>
+          <span class="value">{{ s.phone }}</span>
+        </div>
+      </div>
+
+      <div class="skills-section">
+        <h2>Key Skills</h2>
+        <div class="skills-list">
+          @for (skill of s.skills; track skill) {
+            <span class="skill-chip">{{ skill }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="details-actions">
+        <a
+          routerLink="/students"
+          [queryParams]="{ department: s.department }"
+          class="btn btn-outline"
+        >
+          More {{ s.department }} Students
+        </a>
+        <a routerLink="/students" class="btn btn-primary">View All Students</a>
+      </div>
+    </article>
+  } @else {
+    <div class="not-found-card">
+      <h1>Student Not Found</h1>
+      <p>
+        No student record was found for ID
+        <strong>{{ paramLabel() }}</strong>.
+      </p>
+      <a routerLink="/students" class="btn btn-primary">Return to Students List</a>
+    </div>
+  }
+</section>

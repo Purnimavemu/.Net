@@ -1,0 +1,59 @@
+<section class="container students-page">
+  <div class="page-header">
+    <div>
+      <h1>
+        @if (selectedDepartment(); as dept) {
+          {{ dept }} Department Students
+        } @else {
+          All Students
+        }
+      </h1>
+      <p class="subtitle">
+        Showing <strong>{{ filteredStudents().length }}</strong>
+        {{ filteredStudents().length === 1 ? 'student' : 'students' }}
+        @if (selectedDepartment(); as dept) {
+          in <strong>{{ dept }}</strong> (via <code>?department={{ dept }}</code>).
+        } @else {
+          across all engineering departments.
+        }
+      </p>
+    </div>
+
+    <div class="filter-bar" role="navigation" aria-label="Filter students by department">
+      <a
+        routerLink="/students"
+        class="filter-chip"
+        [class.active]="!selectedDepartment()"
+      >
+        All
+      </a>
+      @for (dept of departments; track dept) {
+        <a
+          routerLink="/students"
+          [queryParams]="{ department: dept }"
+          class="filter-chip"
+          [class.active]="selectedDepartment() === dept"
+        >
+          {{ dept }}
+        </a>
+      }
+    </div>
+  </div>
+
+  @if (filteredStudents().length > 0) {
+    <div class="students-grid">
+      @for (student of filteredStudents(); track student.id) {
+        <app-student-card [student]="student" />
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h2>No students found</h2>
+      <p>
+        We could not find any students in department
+        <strong>{{ selectedDepartment() }}</strong>.
+      </p>
+      <a routerLink="/students" class="btn btn-primary">Show All Students</a>
+    </div>
+  }
+</section>
