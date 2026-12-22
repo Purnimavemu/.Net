@@ -1,0 +1,160 @@
+<div [class.container]="!embedded()" [class.py-4]="!embedded()">
+  <div *ngIf="!embedded()" class="mb-3 d-flex justify-content-between align-items-center">
+    <h1 class="h3 fw-bold mb-0">Employee List</h1>
+    <a routerLink="/admin/dashboard" class="btn btn-outline-secondary btn-sm">
+      &larr; Back to Dashboard
+    </a>
+  </div>
+
+  <div class="card card-elevated bg-white">
+  <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h2 class="h5 fw-bold mb-0">Employee Directory</h2>
+      <small class="text-muted">Manage team records (in-memory demo data)</small>
+    </div>
+    <button type="button" class="btn btn-brand btn-sm" (click)="openAddForm()">
+      + Add Employee
+    </button>
+  </div>
+
+  <!-- Add / Edit Employee Form using *ngIf -->
+  <div *ngIf="showForm" class="card-body border-bottom bg-light">
+    <h3 class="h6 fw-bold mb-3">{{ editingId !== null ? 'Edit Employee' : 'Add New Employee' }}</h3>
+
+    <div *ngIf="formError" class="alert alert-danger py-2 small" role="alert">
+      {{ formError }}
+    </div>
+
+    <form (ngSubmit)="saveEmployee()" class="row g-3">
+      <div class="col-12 col-md-4">
+        <label class="form-label small fw-medium">Full Name</label>
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          name="empName"
+          [(ngModel)]="formData.name"
+          placeholder="e.g. Priya Menon"
+          required
+        />
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label small fw-medium">Email</label>
+        <input
+          type="email"
+          class="form-control form-control-sm"
+          name="empEmail"
+          [(ngModel)]="formData.email"
+          placeholder="name@corp-demo.com"
+          required
+        />
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label small fw-medium">Department</label>
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          name="empDept"
+          [(ngModel)]="formData.department"
+          placeholder="Engineering"
+          required
+        />
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label small fw-medium">Designation</label>
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          name="empRole"
+          [(ngModel)]="formData.designation"
+          placeholder="Software Engineer"
+          required
+        />
+      </div>
+      <div class="col-6 col-md-4">
+        <label class="form-label small fw-medium">Join Date</label>
+        <input
+          type="date"
+          class="form-control form-control-sm"
+          name="empDate"
+          [(ngModel)]="formData.joinDate"
+        />
+      </div>
+      <div class="col-6 col-md-4">
+        <label class="form-label small fw-medium">Status</label>
+        <select class="form-select form-select-sm" name="empStatus" [(ngModel)]="formData.status">
+          <option value="Active">Active</option>
+          <option value="On Leave">On Leave</option>
+        </select>
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-success btn-sm">
+          {{ editingId !== null ? 'Update Employee' : 'Save Employee' }}
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cancelForm()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Department</th>
+          <th scope="col">Designation</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Employee rows rendered with *ngFor -->
+        <tr *ngFor="let employee of employeeService.employees()">
+          <td class="text-muted fw-medium">#{{ employee.id }}</td>
+          <td class="fw-semibold">{{ employee.name }}</td>
+          <td class="text-muted small">{{ employee.email }}</td>
+          <td>
+            <span class="badge text-bg-light border">{{ employee.department }}</span>
+          </td>
+          <td>{{ employee.designation }}</td>
+          <td>
+            <span
+              class="badge"
+              [ngClass]="employee.status === 'Active' ? 'text-bg-success' : 'text-bg-warning'"
+            >
+              {{ employee.status }}
+            </span>
+          </td>
+          <td class="text-end">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Employee actions">
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                (click)="openEditForm(employee)"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-danger"
+                (click)="deleteEmployee(employee.id)"
+              >
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="employeeService.employees().length === 0">
+          <td colspan="7" class="text-center text-muted py-4">
+            No employees available. Click <strong>+ Add Employee</strong> to create one.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+</div>

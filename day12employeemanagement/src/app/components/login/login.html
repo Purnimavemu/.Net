@@ -1,0 +1,78 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+      <div class="card card-elevated bg-white p-4">
+        <div class="text-center mb-4">
+          <span class="badge text-bg-light border text-primary mb-2">Role-Based Access</span>
+          <h1 class="h3 fw-bold mb-1">Sign In</h1>
+          <p class="text-muted small mb-0">
+            Access your Admin or Employee dashboard securely.
+          </p>
+        </div>
+
+        <!-- Invalid credential error displayed with *ngIf -->
+        <div *ngIf="errorMessage" class="alert alert-danger py-2 small" role="alert">
+          {{ errorMessage }}
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate>
+          <div class="mb-3">
+            <label for="email" class="form-label fw-medium">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="form-control"
+              placeholder="name@gmail.com"
+              [(ngModel)]="email"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label fw-medium">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="form-control"
+              placeholder="Enter password"
+              [(ngModel)]="password"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-brand w-100 py-2 fw-semibold">
+            Login
+          </button>
+        </form>
+
+        <hr class="my-4" />
+
+        <div class="small">
+          <p class="text-muted fw-semibold mb-2">Practice Demo Credentials (localStorage):</p>
+          <div class="d-grid gap-2">
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm text-start d-flex justify-content-between align-items-center"
+              (click)="fillCredentials('ADMIN')"
+            >
+              <span><strong>ADMIN:</strong> admin@gmail.com / Admin@123</span>
+              <span class="badge bg-primary">Use</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm text-start d-flex justify-content-between align-items-center"
+              (click)="fillCredentials('EMPLOYEE')"
+            >
+              <span><strong>EMPLOYEE:</strong> employee@gmail.com / Employee@123</span>
+              <span class="badge bg-secondary">Use</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

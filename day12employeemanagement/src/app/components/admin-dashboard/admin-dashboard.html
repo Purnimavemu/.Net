@@ -1,0 +1,41 @@
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <span class="badge text-bg-primary mb-1">Admin Panel</span>
+      <h1 class="h3 fw-bold mb-1">
+        Welcome, {{ authService.currentUser()?.name ?? 'Administrator' }}
+      </h1>
+      <p class="text-muted mb-0">
+        Overview of organization employees and role-based management controls.
+      </p>
+    </div>
+    <a routerLink="/admin/employees" class="btn btn-outline-primary btn-sm">
+      Open Dedicated Employee List
+    </a>
+  </div>
+
+  <!-- Summary KPI Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-4">
+      <div class="card card-elevated bg-white p-3 h-100">
+        <span class="text-muted small text-uppercase fw-semibold">Total Employees</span>
+        <div class="display-6 fw-bold text-primary mt-1">{{ employeeService.totalEmployees() }}</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-4">
+      <div class="card card-elevated bg-white p-3 h-100">
+        <span class="text-muted small text-uppercase fw-semibold">Active Staff</span>
+        <div class="display-6 fw-bold text-success mt-1">{{ employeeService.activeEmployees() }}</div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-4">
+      <div class="card card-elevated bg-white p-3 h-100">
+        <span class="text-muted small text-uppercase fw-semibold">Departments</span>
+        <div class="display-6 fw-bold text-info mt-1">{{ employeeService.departmentsCount() }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded Reusable Employee List Component -->
+  <app-employee-list [embedded]="true" />
+</div>

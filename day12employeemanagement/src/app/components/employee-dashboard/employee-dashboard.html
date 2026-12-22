@@ -1,0 +1,100 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <span class="badge text-bg-info mb-1">Employee Portal</span>
+    <h1 class="h3 fw-bold mb-1">
+      Welcome, {{ authService.currentUser()?.name ?? 'Employee' }}
+    </h1>
+    <p class="text-muted mb-0">
+      Review your profile details and track your assigned tasks below.
+    </p>
+  </div>
+
+  <!-- Employee Profile Card -->
+  <div class="card card-elevated bg-white p-4 mb-4" *ngIf="authService.currentUser() as user">
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <div class="avatar-circle bg-primary text-white fw-bold fs-4">
+          {{ user.name.charAt(0) }}
+        </div>
+      </div>
+      <div class="col">
+        <h2 class="h5 fw-bold mb-1">{{ user.name }}</h2>
+        <p class="text-muted small mb-0">{{ user.designation }} &middot; {{ user.department }}</p>
+      </div>
+      <div class="col-12 col-md-auto">
+        <div class="d-flex flex-wrap gap-3 small">
+          <div>
+            <span class="text-muted d-block">Employee ID</span>
+            <strong>#{{ user.id }}</strong>
+          </div>
+          <div>
+            <span class="text-muted d-block">Email</span>
+            <strong>{{ user.email }}</strong>
+          </div>
+          <div>
+            <span class="text-muted d-block">Role</span>
+            <span class="badge text-bg-dark">{{ user.role }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assigned Tasks Card using *ngFor and ngSwitch -->
+  <div class="card card-elevated bg-white">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="h5 fw-bold mb-0">Assigned Tasks</h2>
+        <small class="text-muted">Status badges rendered with Angular <code>ngSwitch</code></small>
+      </div>
+      <span class="badge text-bg-secondary">{{ employeeService.tasks().length }} Tasks</span>
+    </div>
+
+    <div class="list-group list-group-flush">
+      <div
+        class="list-group-item py-3"
+        *ngFor="let task of employeeService.tasks()"
+      >
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+          <div class="flex-grow-1">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <h3 class="h6 fw-bold mb-0">{{ task.title }}</h3>
+              <span class="badge text-bg-light border small">{{ task.priority }} Priority</span>
+            </div>
+            <p class="text-muted small mb-1">{{ task.description }}</p>
+            <small class="text-secondary">Due: {{ task.dueDate }}</small>
+          </div>
+
+          <div class="d-flex flex-column align-items-end gap-2">
+            <!-- Status badge switched via ngSwitch -->
+            <ng-container [ngSwitch]="task.status">
+              <span *ngSwitchCase="'Pending'" class="badge text-bg-warning text-dark px-3 py-2">
+                Pending
+              </span>
+              <span *ngSwitchCase="'In Progress'" class="badge text-bg-primary px-3 py-2">
+                In Progress
+              </span>
+              <span *ngSwitchCase="'Completed'" class="badge text-bg-success px-3 py-2">
+                Completed
+              </span>
+              <span *ngSwitchDefault class="badge text-bg-secondary px-3 py-2">
+                {{ task.status }}
+              </span>
+            </ng-container>
+
+            <select
+              class="form-select form-select-sm status-select"
+              [ngModel]="task.status"
+              (ngModelChange)="onStatusChange(task.id, $event)"
+              [attr.aria-label]="'Update status for ' + task.title"
+            >
+              <option *ngFor="let status of statuses" [value]="status">
+                {{ status }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

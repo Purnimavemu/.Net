@@ -1,0 +1,36 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card card-elevated bg-white p-5 text-center">
+        <div class="display-4 fw-bold text-danger mb-2">403</div>
+        <h1 class="h3 fw-bold mb-2">Unauthorized Access</h1>
+        <p class="text-muted mb-4">
+          You do not have permission to view this page.
+          <span *ngIf="authService.userRole() as role">
+            Your current role is <strong>{{ role }}</strong>.
+          </span>
+        </p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a
+            *ngIf="authService.userRole() === 'ADMIN'"
+            routerLink="/admin/dashboard"
+            class="btn btn-brand"
+          >
+            Go to Admin Dashboard
+          </a>
+          <a
+            *ngIf="authService.userRole() === 'EMPLOYEE'"
+            routerLink="/employee/dashboard"
+            class="btn btn-brand"
+          >
+            Go to Employee Dashboard
+          </a>
+          <a routerLink="/login" class="btn btn-outline-secondary">
+            Back to Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

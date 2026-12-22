@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" routerLink="/login">
+      <span class="brand-badge">EM</span>
+      <span>Employee Management</span>
+    </a>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
+      <ul class="navbar-nav flex-row align-items-center gap-1 me-2">
+        <!-- Admin-only navigation links using *ngIf -->
+        <ng-container *ngIf="authService.userRole() === 'ADMIN'">
+          <li class="nav-item">
+            <a class="nav-link px-2" routerLink="/admin/dashboard" routerLinkActive="active">
+              Admin Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-2" routerLink="/admin/employees" routerLinkActive="active">
+              Employee List
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Employee-only navigation link using *ngIf -->
+        <li class="nav-item" *ngIf="authService.userRole() === 'EMPLOYEE'">
+          <a class="nav-link px-2" routerLink="/employee/dashboard" routerLinkActive="active">
+            My Dashboard
+          </a>
+        </li>
+      </ul>
+
+      <!-- Authenticated user info + Logout button -->
+      <ng-container *ngIf="authService.isAuthenticated(); else loggedOutButtons">
+        <span class="badge bg-info text-dark text-uppercase">
+          {{ authService.userRole() }}
+        </span>
+        <button type="button" class="btn btn-outline-light btn-sm" (click)="onLogout()">
+          Logout
+        </button>
+      </ng-container>
+
+      <!-- Login button when logged out -->
+      <ng-template #loggedOutButtons>
+        <a routerLink="/login" class="btn btn-brand btn-sm">Login</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>
