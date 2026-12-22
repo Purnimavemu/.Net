@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="CareBridge Multispeciality Hospital illustration">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="bldg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" rx="20" fill="url(#sky)"/>
+  <circle cx="530" cy="82" r="36" fill="#fef08a" fill-opacity="0.75"/>
+  <rect x="0" y="328" width="640" height="72" fill="#cbd5e1"/>
+  <rect x="140" y="120" width="360" height="214" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+  <rect x="260" y="74" width="120" height="58" rx="10" fill="url(#bldg)"/>
+  <rect x="310" y="84" width="20" height="38" rx="4" fill="#ffffff"/>
+  <rect x="301" y="93" width="38" height="20" rx="4" fill="#ffffff"/>
+  <g fill="#bae6fd">
+    <rect x="172" y="156" width="54" height="36" rx="6"/>
+    <rect x="252" y="156" width="54" height="36" rx="6"/>
+    <rect x="334" y="156" width="54" height="36" rx="6"/>
+    <rect x="414" y="156" width="54" height="36" rx="6"/>
+    <rect x="172" y="212" width="54" height="36" rx="6"/>
+    <rect x="252" y="212" width="54" height="36" rx="6"/>
+    <rect x="334" y="212" width="54" height="36" rx="6"/>
+    <rect x="414" y="212" width="54" height="36" rx="6"/>
+  </g>
+  <rect x="280" y="268" width="80" height="66" rx="8" fill="#0f766e"/>
+  <line x1="320" y1="268" x2="320" y2="334" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="88" cy="296" r="28" fill="#10b981"/>
+  <rect x="83" y="314" width="10" height="24" fill="#78350f"/>
+  <circle cx="552" cy="296" r="28" fill="#10b981"/>
+  <rect x="547" y="314" width="10" height="24" fill="#78350f"/>
+</svg>

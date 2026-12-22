@@ -1,0 +1,30 @@
+<section class="container py-5">
+  <div class="row g-4 align-items-center bg-white card-soft p-4 p-md-5">
+    <div class="col-12 col-lg-6">
+      <span class="badge text-bg-light border text-success mb-3">{{ hospital.emergency }}</span>
+      <h1 class="display-6 fw-bold mb-2">{{ hospital.name }}</h1>
+      <p class="lead text-muted mb-3">{{ hospital.tagline }}</p>
+      <p class="text-secondary mb-4">{{ hospital.description }}</p>
+
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        @for (dept of departments; track dept) {
+          <span class="badge text-bg-info text-dark bg-opacity-25 border border-info-subtle">
+            {{ dept }}
+          </span>
+        }
+      </div>
+
+      <a routerLink="/appointments" class="btn btn-teal btn-lg px-4 fw-semibold">
+        Book Appointment
+      </a>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <img
+        [src]="hospital.imageUrl"
+        [alt]="hospital.name"
+        class="img-fluid rounded-4 shadow-sm w-100"
+      />
+    </div>
+  </div>
+</section>

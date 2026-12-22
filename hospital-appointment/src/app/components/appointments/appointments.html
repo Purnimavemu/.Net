@@ -1,0 +1,47 @@
+<section class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Appointments Portal</h1>
+      <p class="text-muted mb-0">
+        Book, search, filter, and manage outpatient appointments.
+      </p>
+    </div>
+
+    <!-- Parent controls accessing child AppointmentForm via @ViewChild -->
+    <div class="d-flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="btn btn-outline-primary btn-sm"
+        (click)="focusPatientNameFromParent()"
+      >
+        Focus Patient Name
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        (click)="clearFormFromParent()"
+      >
+        Clear Appointment Form
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="statusMessage" class="alert alert-success d-flex justify-content-between align-items-center" role="alert">
+    <span>{{ statusMessage }}</span>
+    <button type="button" class="btn-close" aria-label="Close" (click)="dismissMessage()"></button>
+  </div>
+
+  <!-- Summary Child Component (@Input) -->
+  <app-appointment-summary [appointments]="appointments" />
+
+  <!-- Form Child Component (@Output + @ViewChild) -->
+  <div class="mb-4">
+    <app-appointment-form (appointmentBooked)="onAppointmentBooked($event)" />
+  </div>
+
+  <!-- List Child Component (@Input + @Output) -->
+  <app-appointment-list
+    [appointments]="appointments"
+    (cancelAppointment)="onCancelAppointment($event)"
+  />
+</section>

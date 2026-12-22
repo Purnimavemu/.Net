@@ -1,0 +1,26 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" routerLink="/home">
+      <span class="brand-plus">+</span>
+      <span>{{ hospitalName }}</span>
+    </a>
+
+    <div class="d-flex align-items-center gap-2 ms-auto">
+      <a
+        routerLink="/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link text-light px-3 py-1 rounded"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/appointments"
+        routerLinkActive="active"
+        class="nav-link text-light px-3 py-1 rounded"
+      >
+        Appointments
+      </a>
+    </div>
+  </div>
+</nav>

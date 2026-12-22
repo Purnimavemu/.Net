@@ -1,0 +1,25 @@
+html,
+body {
+  height: 100%;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.card-soft {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.btn-teal {
+  background-color: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.btn-teal:hover,
+.btn-teal:disabled {
+  background-color: #115e59;
+  border-color: #115e59;
+  color: #ffffff;
+}
