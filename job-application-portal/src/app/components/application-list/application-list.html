@@ -1,0 +1,96 @@
+<section class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Submitted Applications</h1>
+      <p class="text-muted mb-0">
+        Search by applicant name or filter by job role. Passwords are never stored or displayed.
+      </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <input
+        type="search"
+        class="form-control form-control-sm search-input"
+        placeholder="Search applicant name..."
+        [formControl]="searchControl"
+        aria-label="Search applications by applicant name"
+      />
+      <select
+        class="form-select form-select-sm role-select"
+        [formControl]="roleFilterControl"
+        aria-label="Filter applications by job role"
+      >
+        <option value="All">All Roles</option>
+        @for (role of jobRoles; track role) {
+          <option [value]="role">{{ role }}</option>
+        }
+      </select>
+      <a routerLink="/apply" class="btn btn-primary btn-sm">+ New Application</a>
+    </div>
+  </div>
+
+  @if (filteredApplications().length === 0) {
+    <div class="alert alert-info text-center py-4">
+      <h2 class="h5 fw-bold mb-1">No Applications Found</h2>
+      <p class="small mb-3">Submit a new job application or adjust your filters.</p>
+      <a routerLink="/apply" class="btn btn-primary btn-sm">Apply Now</a>
+    </div>
+  } @else {
+    <div class="card card-elevated bg-white overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Applicant</th>
+              <th>Email</th>
+              <th>Qualification</th>
+              <th>Job Role</th>
+              <th>Experience</th>
+              <th>Technical Skills</th>
+              <th>Expected Salary</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (app of filteredApplications(); track app.id) {
+              <tr>
+                <td>
+                  <strong>{{ app.personalInformation.fullName }}</strong>
+                  <div class="small text-muted">#{{ app.id }}</div>
+                </td>
+                <td class="small">{{ app.personalInformation.email }}</td>
+                <td>{{ app.educationalInformation.qualification }}</td>
+                <td><span class="badge text-bg-light border">{{ app.professionalInformation.jobRole }}</span></td>
+                <td>
+                  @if (app.professionalInformation.experienceType === 'Experienced') {
+                    {{ app.professionalInformation.yearsOfExperience }} yrs
+                  } @else {
+                    Fresher
+                  }
+                </td>
+                <td class="small text-secondary">{{ app.skills | skillsFormat }}</td>
+                <td class="fw-semibold">
+                  {{ app.professionalInformation.expectedSalary | currency: 'INR' : 'symbol' : '1.0-0' }}
+                </td>
+                <td class="text-end">
+                  <div class="btn-group btn-group-sm">
+                    <a [routerLink]="['/applications', app.id]" class="btn btn-outline-primary">
+                      View Details
+                    </a>
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger"
+                      (click)="deleteApplication(app.id)"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</section>

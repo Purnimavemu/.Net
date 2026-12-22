@@ -1,0 +1,115 @@
+<section class="container py-4">
+  <div class="mb-3">
+    <a routerLink="/applications" class="btn btn-outline-secondary btn-sm">
+      &larr; Back to Applications
+    </a>
+  </div>
+
+  @if (application(); as app) {
+    <div class="card card-elevated bg-white p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 border-bottom pb-3 mb-4">
+        <div>
+          <span class="badge text-bg-primary mb-2">Application #{{ app.id }}</span>
+          <h1 class="h2 fw-bold mb-1">{{ app.personalInformation.fullName | uppercase }}</h1>
+          <p class="text-muted mb-0">
+            {{ app.professionalInformation.jobRole }} &middot; Applied on
+            {{ app.submittedAt | date: 'dd-MM-yyyy' }}
+          </p>
+        </div>
+        <span class="badge text-bg-success fs-6">
+          {{ app.professionalInformation.expectedSalary | currency: 'INR' : 'symbol' : '1.0-0' }}
+        </span>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <h2 class="h6 section-heading text-uppercase mb-2">Personal Information</h2>
+          <ul class="list-group list-group-flush small border rounded">
+            <li class="list-group-item"><strong>Email:</strong> {{ app.personalInformation.email }}</li>
+            <li class="list-group-item"><strong>Phone:</strong> {{ app.personalInformation.phone }}</li>
+            <li class="list-group-item">
+              <strong>Date of Birth:</strong> {{ app.personalInformation.dob | date: 'dd-MM-yyyy' }}
+            </li>
+            <li class="list-group-item"><strong>Gender:</strong> {{ app.personalInformation.gender }}</li>
+            <li class="list-group-item">
+              <strong>Address:</strong> {{ app.personalInformation.address }}, {{ app.personalInformation.city }} - {{ app.personalInformation.pinCode }}
+            </li>
+            <li class="list-group-item"><strong>Username:</strong> {{ app.username }}</li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <h2 class="h6 section-heading text-uppercase mb-2">Education &amp; Experience</h2>
+          <ul class="list-group list-group-flush small border rounded">
+            <li class="list-group-item">
+              <strong>Qualification:</strong> {{ app.educationalInformation.qualification }} ({{ app.educationalInformation.specialization }})
+            </li>
+            <li class="list-group-item">
+              <strong>College:</strong> {{ app.educationalInformation.collegeName }}
+            </li>
+            <li class="list-group-item">
+              <strong>Graduation:</strong> {{ app.educationalInformation.graduationYear }} &middot;
+              {{ app.educationalInformation.percentage | number: '1.1-2' }}%
+            </li>
+            <li class="list-group-item">
+              <strong>Experience:</strong> {{ app.professionalInformation.experienceType }}
+              @if (app.professionalInformation.experienceType === 'Experienced') {
+                ({{ app.professionalInformation.yearsOfExperience }} yrs at {{ app.professionalInformation.previousCompany }})
+              }
+            </li>
+            <li class="list-group-item">
+              <strong>Preferred Location:</strong> {{ app.professionalInformation.preferredLocation }}
+            </li>
+            @if (app.professionalInformation.noticePeriod) {
+              <li class="list-group-item">
+                <strong>Notice Period:</strong> {{ app.professionalInformation.noticePeriod }}
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="col-12">
+          <h2 class="h6 section-heading text-uppercase mb-2">Technical Skills</h2>
+          <p class="mb-2 small text-muted">{{ app.skills | skillsFormat }}</p>
+          <div class="d-flex flex-wrap gap-2">
+            @for (skill of app.skills; track skill.skillName) {
+              <span class="badge text-bg-light border text-dark px-3 py-2">
+                {{ skill.skillName }} &middot; <strong>{{ skill.proficiency }}</strong>
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="col-12">
+          <h2 class="h6 section-heading text-uppercase mb-2">Project Details</h2>
+          @if (app.projects.length === 0) {
+            <p class="small text-muted mb-0">No projects submitted.</p>
+          } @else {
+            <div class="row g-3">
+              @for (proj of app.projects; track proj.title) {
+                <div class="col-12 col-md-6">
+                  <div class="card p-3 h-100 bg-light border">
+                    <h3 class="h6 fw-bold mb-1">{{ proj.title }}</h3>
+                    <small class="text-primary fw-medium mb-2">{{ proj.technologies }}</small>
+                    <p class="small text-secondary mb-2">{{ proj.description }}</p>
+                    @if (proj.githubUrl) {
+                      <a [href]="proj.githubUrl" target="_blank" rel="noopener noreferrer" class="small fw-semibold">
+                        View GitHub Repository &rarr;
+                      </a>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-warning text-center py-4">
+      <h1 class="h4 fw-bold mb-2">Application Not Found</h1>
+      <p class="mb-3">No application exists with ID <strong>#{{ applicationId() }}</strong>.</p>
+      <a routerLink="/applications" class="btn btn-primary btn-sm">Back to Applications</a>
+    </div>
+  }
+</section>

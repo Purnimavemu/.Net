@@ -1,0 +1,657 @@
+<section class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Job Application Form</h1>
+      <p class="text-muted mb-0">
+        Complete all sections below (Reactive Forms with custom &amp; cross-field validators).
+      </p>
+    </div>
+
+    <!-- Reactive Forms method demonstrations -->
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="populateSampleApplication()">
+        Load Sample (setValue)
+      </button>
+      <button type="button" class="btn btn-outline-info btn-sm" (click)="patchPersonalDetails()">
+        Update City (patchValue)
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="clearForm()">
+        Reset Form
+      </button>
+    </div>
+  </div>
+
+  @if (submittedId(); as id) {
+    <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2" role="alert">
+      <span>Application <strong>#{{ id }}</strong> submitted successfully! Password was not stored.</span>
+      <a [routerLink]="['/applications', id]" class="btn btn-success btn-sm">View Application</a>
+    </div>
+  }
+
+  @if (infoMessage()) {
+    <div class="alert alert-info py-2 small" role="status">{{ infoMessage() }}</div>
+  }
+
+  <form [formGroup]="applicationForm" (ngSubmit)="onSubmit()" novalidate>
+    <!-- Section A: Personal Information -->
+    <div formGroupName="personalInformation" class="card card-elevated bg-white p-4 mb-4">
+      <h2 class="h5 section-heading mb-3">Section A: Personal Information</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <label for="fullName" class="form-label fw-medium">Full Name</label>
+          <input
+            id="fullName"
+            type="text"
+            class="form-control"
+            formControlName="fullName"
+            [ngClass]="getControlClasses(personalInfo.get('fullName'))"
+            placeholder="e.g. Aarav Kulkarni"
+          />
+          @if (showError(personalInfo.get('fullName'))) {
+            <div class="invalid-feedback d-block">
+              @if (personalInfo.get('fullName')?.errors?.['required']) { <div>Full name is required.</div> }
+              @if (personalInfo.get('fullName')?.errors?.['minlength']) { <div>Minimum 3 characters required.</div> }
+              @if (personalInfo.get('fullName')?.errors?.['maxlength']) { <div>Maximum 60 characters allowed.</div> }
+              @if (personalInfo.get('fullName')?.errors?.['invalidName']) {
+                <div>Name must contain only alphabetic characters and spaces.</div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="email" class="form-label fw-medium">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="form-control"
+            formControlName="email"
+            [ngClass]="getControlClasses(personalInfo.get('email'))"
+            placeholder="name@gmail.com"
+          />
+          @if (showError(personalInfo.get('email'))) {
+            <div class="invalid-feedback d-block">
+              @if (personalInfo.get('email')?.errors?.['required']) { <div>Email is required.</div> }
+              @if (personalInfo.get('email')?.errors?.['email']) { <div>Enter a valid email format.</div> }
+              @if (personalInfo.get('email')?.errors?.['invalidDomain']) {
+                <div>Please enter an email with an allowed domain ({{ allowedDomains.join(', ') }}).</div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label for="phone" class="form-label fw-medium">Phone Number</label>
+          <div class="input-group">
+            <span class="input-group-text">+91</span>
+            <input
+              id="phone"
+              type="tel"
+              class="form-control"
+              formControlName="phone"
+              [ngClass]="getControlClasses(personalInfo.get('phone'))"
+              placeholder="10 digits"
+            />
+          </div>
+          @if (showError(personalInfo.get('phone'))) {
+            <div class="invalid-feedback d-block">
+              @if (personalInfo.get('phone')?.errors?.['required']) { <div>Phone number is required.</div> }
+              @if (personalInfo.get('phone')?.errors?.['pattern']) { <div>Phone number must be exactly 10 digits.</div> }
+            </div>
+          }
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label for="dob" class="form-label fw-medium">Date of Birth</label>
+          <input
+            id="dob"
+            type="date"
+            class="form-control"
+            formControlName="dob"
+            [ngClass]="getControlClasses(personalInfo.get('dob'))"
+          />
+          @if (showError(personalInfo.get('dob'))) {
+            <div class="invalid-feedback d-block">
+              @if (personalInfo.get('dob')?.errors?.['required']) { <div>Date of birth is required.</div> }
+              @if (personalInfo.get('dob')?.errors?.['futureDate']) { <div>Future dates are not allowed.</div> }
+              @if (personalInfo.get('dob')?.errors?.['minimumAge']) {
+                <div>Applicant must be at least 18 years old.</div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label class="form-label fw-medium d-block">Gender</label>
+          <div class="d-flex gap-3 pt-1">
+            @for (g of ['Male', 'Female', 'Other']; track g) {
+              <div class="form-check">
+                <input
+                  [id]="'gender' + g"
+                  type="radio"
+                  class="form-check-input"
+                  formControlName="gender"
+                  [value]="g"
+                />
+                <label [for]="'gender' + g" class="form-check-label">{{ g }}</label>
+              </div>
+            }
+          </div>
+          @if (showError(personalInfo.get('gender'))) {
+            <div class="invalid-feedback d-block">Please select a gender.</div>
+          }
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="address" class="form-label fw-medium">Address</label>
+          <input
+            id="address"
+            type="text"
+            class="form-control"
+            formControlName="address"
+            [ngClass]="getControlClasses(personalInfo.get('address'))"
+            placeholder="Street address (min 10 chars)"
+          />
+          @if (showError(personalInfo.get('address'))) {
+            <div class="invalid-feedback d-block">
+              @if (personalInfo.get('address')?.errors?.['required']) { <div>Address is required.</div> }
+              @if (personalInfo.get('address')?.errors?.['minlength']) { <div>Minimum 10 characters required.</div> }
+            </div>
+          }
+        </div>
+
+        <div class="col-6 col-md-3">
+          <label for="city" class="form-label fw-medium">City</label>
+          <input
+            id="city"
+            type="text"
+            class="form-control"
+            formControlName="city"
+            [ngClass]="getControlClasses(personalInfo.get('city'))"
+          />
+          @if (showError(personalInfo.get('city'))) {
+            <div class="invalid-feedback d-block">City is required.</div>
+          }
+        </div>
+
+        <div class="col-6 col-md-3">
+          <label for="pinCode" class="form-label fw-medium">PIN Code</label>
+          <input
+            id="pinCode"
+            type="text"
+            class="form-control"
+            formControlName="pinCode"
+            [ngClass]="getControlClasses(personalInfo.get('pinCode'))"
+            placeholder="6 digits"
+          />
+          @if (showError(personalInfo.get('pinCode'))) {
+            <div class="invalid-feedback d-block">
+              @if (personalInfo.get('pinCode')?.errors?.['required']) { <div>PIN code is required.</div> }
+              @if (personalInfo.get('pinCode')?.errors?.['pattern']) { <div>PIN code must be exactly 6 digits.</div> }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Section B: Educational Information -->
+    <div formGroupName="educationalInformation" class="card card-elevated bg-white p-4 mb-4">
+      <h2 class="h5 section-heading mb-3">Section B: Educational Information</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <label for="qualification" class="form-label fw-medium">Qualification</label>
+          <select
+            id="qualification"
+            class="form-select"
+            formControlName="qualification"
+            [ngClass]="getControlClasses(educationalInfo.get('qualification'))"
+          >
+            <option value="">Select Qualification</option>
+            @for (q of qualifications; track q) {
+              <option [value]="q">{{ q }}</option>
+            }
+          </select>
+          @if (showError(educationalInfo.get('qualification'))) {
+            <div class="invalid-feedback d-block">Qualification is required.</div>
+          }
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label for="specialization" class="form-label fw-medium">Specialization</label>
+          <input
+            id="specialization"
+            type="text"
+            class="form-control"
+            formControlName="specialization"
+            [ngClass]="getControlClasses(educationalInfo.get('specialization'))"
+          />
+          @if (showError(educationalInfo.get('specialization'))) {
+            <div class="invalid-feedback d-block">Specialization is required.</div>
+          }
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label for="collegeName" class="form-label fw-medium">College Name</label>
+          <input
+            id="collegeName"
+            type="text"
+            class="form-control"
+            formControlName="collegeName"
+            [ngClass]="getControlClasses(educationalInfo.get('collegeName'))"
+          />
+          @if (showError(educationalInfo.get('collegeName'))) {
+            <div class="invalid-feedback d-block">College name is required.</div>
+          }
+        </div>
+
+        <div class="col-6 col-md-3">
+          <label for="graduationYear" class="form-label fw-medium">Graduation Year</label>
+          <input
+            id="graduationYear"
+            type="number"
+            class="form-control"
+            formControlName="graduationYear"
+            [ngClass]="getControlClasses(educationalInfo.get('graduationYear'))"
+          />
+          @if (showError(educationalInfo.get('graduationYear'))) {
+            <div class="invalid-feedback d-block">
+              @if (educationalInfo.get('graduationYear')?.errors?.['required']) { <div>Graduation year is required.</div> }
+              @if (educationalInfo.get('graduationYear')?.errors?.['futureYear']) {
+                <div>Cannot be a future year (&le; {{ currentYear }}).</div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-6 col-md-3">
+          <label for="percentage" class="form-label fw-medium">Percentage (%)</label>
+          <input
+            id="percentage"
+            type="number"
+            step="0.1"
+            class="form-control"
+            formControlName="percentage"
+            [ngClass]="getControlClasses(educationalInfo.get('percentage'))"
+          />
+          @if (showError(educationalInfo.get('percentage'))) {
+            <div class="invalid-feedback d-block">
+              @if (educationalInfo.get('percentage')?.errors?.['required']) { <div>Percentage is required.</div> }
+              @if (educationalInfo.get('percentage')?.errors?.['min'] || educationalInfo.get('percentage')?.errors?.['max']) {
+                <div>Percentage must be between 0 and 100.</div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Section C: Professional Information -->
+    <div formGroupName="professionalInformation" class="card card-elevated bg-white p-4 mb-4">
+      <h2 class="h5 section-heading mb-3">Section C: Professional Information</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <label for="jobRole" class="form-label fw-medium">Job Role</label>
+          <select
+            id="jobRole"
+            class="form-select"
+            formControlName="jobRole"
+            [ngClass]="getControlClasses(professionalInfo.get('jobRole'))"
+          >
+            <option value="">Select Job Role</option>
+            @for (role of jobRoles; track role) {
+              <option [value]="role">{{ role }}</option>
+            }
+          </select>
+          @if (showError(professionalInfo.get('jobRole'))) {
+            <div class="invalid-feedback d-block">Job role is required.</div>
+          }
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label class="form-label fw-medium d-block">Experience Type</label>
+          <div class="d-flex gap-3 pt-1">
+            @for (t of ['Fresher', 'Experienced']; track t) {
+              <div class="form-check">
+                <input
+                  [id]="'exp' + t"
+                  type="radio"
+                  class="form-check-input"
+                  formControlName="experienceType"
+                  [value]="t"
+                />
+                <label [for]="'exp' + t" class="form-check-label">{{ t }}</label>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label for="preferredLocation" class="form-label fw-medium">Preferred Location</label>
+          <input
+            id="preferredLocation"
+            type="text"
+            class="form-control"
+            formControlName="preferredLocation"
+            [ngClass]="getControlClasses(professionalInfo.get('preferredLocation'))"
+          />
+          @if (showError(professionalInfo.get('preferredLocation'))) {
+            <div class="invalid-feedback d-block">Preferred location is required.</div>
+          }
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label for="expectedSalary" class="form-label fw-medium">Expected Salary (INR)</label>
+          <div class="input-group">
+            <span class="input-group-text">Rs.</span>
+            <input
+              id="expectedSalary"
+              type="number"
+              class="form-control"
+              formControlName="expectedSalary"
+              [ngClass]="getControlClasses(professionalInfo.get('expectedSalary'))"
+              placeholder="Min 15000"
+            />
+          </div>
+          @if (showError(professionalInfo.get('expectedSalary'))) {
+            <div class="invalid-feedback d-block">
+              @if (professionalInfo.get('expectedSalary')?.errors?.['required']) { <div>Expected salary is required.</div> }
+              @if (professionalInfo.get('expectedSalary')?.errors?.['min']) { <div>Minimum expected salary is Rs. 15,000.</div> }
+            </div>
+          }
+        </div>
+
+        @if (isExperienced) {
+          <div class="col-12 col-md-4">
+            <label for="previousCompany" class="form-label fw-medium">Previous Company</label>
+            <input
+              id="previousCompany"
+              type="text"
+              class="form-control"
+              formControlName="previousCompany"
+              [ngClass]="getControlClasses(professionalInfo.get('previousCompany'))"
+            />
+            @if (showError(professionalInfo.get('previousCompany'))) {
+              <div class="invalid-feedback d-block">Previous company is required.</div>
+            }
+          </div>
+
+          <div class="col-6 col-md-2">
+            <label for="yearsOfExperience" class="form-label fw-medium">Years Exp.</label>
+            <input
+              id="yearsOfExperience"
+              type="number"
+              class="form-control"
+              formControlName="yearsOfExperience"
+              [ngClass]="getControlClasses(professionalInfo.get('yearsOfExperience'))"
+            />
+            @if (showError(professionalInfo.get('yearsOfExperience'))) {
+              <div class="invalid-feedback d-block">Must be greater than 0.</div>
+            }
+          </div>
+
+          <div class="col-6 col-md-2">
+            <label for="noticePeriod" class="form-label fw-medium">Notice Period</label>
+            <input
+              id="noticePeriod"
+              type="text"
+              class="form-control"
+              formControlName="noticePeriod"
+              [ngClass]="getControlClasses(professionalInfo.get('noticePeriod'))"
+              placeholder="e.g. 30 Days"
+            />
+            @if (showError(professionalInfo.get('noticePeriod'))) {
+              <div class="invalid-feedback d-block">Required.</div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Dynamic FormArray: Technical Skills -->
+    <div formArrayName="skills" class="card card-elevated bg-white p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 section-heading mb-0">
+          Technical Skills ({{ skillsArray.length }} / {{ maxSkills }})
+        </h2>
+        <button
+          type="button"
+          class="btn btn-outline-primary btn-sm"
+          [disabled]="skillsArray.length >= maxSkills"
+          (click)="addSkill()"
+        >
+          + Add Skill
+        </button>
+      </div>
+
+      @if (skillsArray.errors?.['duplicateSkill']) {
+        <div class="alert alert-danger py-2 small">Duplicate skill names are not allowed.</div>
+      }
+
+      @for (skillGroup of skillsArray.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="row g-2 align-items-start mb-2">
+          <div class="col-12 col-md-6">
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              formControlName="skillName"
+              [ngClass]="getControlClasses(skillGroup.get('skillName'))"
+              placeholder="Skill name (e.g. Angular)"
+            />
+            @if (showError(skillGroup.get('skillName'))) {
+              <div class="invalid-feedback d-block">Skill name is required.</div>
+            }
+          </div>
+          <div class="col-8 col-md-4">
+            <select class="form-select form-select-sm" formControlName="proficiency">
+              @for (level of proficiencyLevels; track level) {
+                <option [value]="level">{{ level }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-4 col-md-2 d-grid">
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm"
+              [disabled]="skillsArray.length <= 1"
+              (click)="removeSkill(i)"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Dynamic FormArray: Project Details -->
+    <div formArrayName="projects" class="card card-elevated bg-white p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 section-heading mb-0">Project Details (Optional)</h2>
+        <button type="button" class="btn btn-outline-primary btn-sm" (click)="addProject()">
+          + Add Project
+        </button>
+      </div>
+
+      @if (projectsArray.length === 0) {
+        <p class="small text-muted mb-0">No projects added yet. Click <strong>+ Add Project</strong> to include one.</p>
+      }
+
+      @for (projectGroup of projectsArray.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="border rounded p-3 mb-3 bg-light">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong class="small">Project #{{ i + 1 }}</strong>
+            <button type="button" class="btn btn-outline-danger btn-sm" (click)="removeProject(i)">
+              Remove
+            </button>
+          </div>
+          <div class="row g-2">
+            <div class="col-12 col-md-6">
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="title"
+                [ngClass]="getControlClasses(projectGroup.get('title'))"
+                placeholder="Project title"
+              />
+              @if (showError(projectGroup.get('title'))) {
+                <div class="invalid-feedback d-block">Project title is required.</div>
+              }
+            </div>
+            <div class="col-12 col-md-6">
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="technologies"
+                [ngClass]="getControlClasses(projectGroup.get('technologies'))"
+                placeholder="Technologies used"
+              />
+              @if (showError(projectGroup.get('technologies'))) {
+                <div class="invalid-feedback d-block">Technologies used are required.</div>
+              }
+            </div>
+            <div class="col-12">
+              <textarea
+                rows="2"
+                class="form-control form-control-sm"
+                formControlName="description"
+                [ngClass]="getControlClasses(projectGroup.get('description'))"
+                placeholder="Project description (min 20 characters)"
+              ></textarea>
+              @if (showError(projectGroup.get('description'))) {
+                <div class="invalid-feedback d-block">Minimum 20 characters required.</div>
+              }
+            </div>
+            <div class="col-12">
+              <input
+                type="url"
+                class="form-control form-control-sm"
+                formControlName="githubUrl"
+                [ngClass]="getControlClasses(projectGroup.get('githubUrl'))"
+                placeholder="https://github.com/username/repo (optional)"
+              />
+              @if (showError(projectGroup.get('githubUrl'))) {
+                <div class="invalid-feedback d-block">Enter a valid GitHub repository URL.</div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Section D: Account Information -->
+    <div formGroupName="accountInformation" class="card card-elevated bg-white p-4 mb-4">
+      <h2 class="h5 section-heading mb-3">Section D: Account Information</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <label for="username" class="form-label fw-medium">Username</label>
+          <input
+            id="username"
+            type="text"
+            class="form-control"
+            formControlName="username"
+            [ngClass]="getControlClasses(accountInfo.get('username'))"
+            placeholder="e.g. developer_01"
+          />
+          @if (showError(accountInfo.get('username'))) {
+            <div class="invalid-feedback d-block">
+              @if (accountInfo.get('username')?.errors?.['required']) { <div>Username is required.</div> }
+              @if (accountInfo.get('username')?.errors?.['minlength']) { <div>Minimum 5 characters required.</div> }
+              @if (accountInfo.get('username')?.errors?.['invalidUsername']) {
+                <div>Start with a letter; use only letters, numbers, and underscores.</div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label for="password" class="form-label fw-medium">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="form-control"
+            formControlName="password"
+            [ngClass]="getControlClasses(accountInfo.get('password'))"
+            placeholder="e.g. Job@123"
+          />
+          @if (showError(accountInfo.get('password'))) {
+            <div class="invalid-feedback d-block">
+              @if (accountInfo.get('password')?.errors?.['required']) { <div>Password is required.</div> }
+              @if (accountInfo.get('password')?.errors?.['passwordMinLength']) { <div>At least 6 characters required.</div> }
+              @if (accountInfo.get('password')?.errors?.['missingUpper']) { <div>At least one uppercase letter required.</div> }
+              @if (accountInfo.get('password')?.errors?.['missingLower']) { <div>At least one lowercase letter required.</div> }
+              @if (accountInfo.get('password')?.errors?.['missingNumber']) { <div>At least one number required.</div> }
+              @if (accountInfo.get('password')?.errors?.['missingSpecial']) { <div>At least one special character required.</div> }
+              @if (accountInfo.get('password')?.errors?.['hasWhitespace']) { <div>Spaces are not allowed in password.</div> }
+            </div>
+          }
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label for="confirmPassword" class="form-label fw-medium">Confirm Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            class="form-control"
+            formControlName="confirmPassword"
+            [ngClass]="getControlClasses(accountInfo.get('confirmPassword'))"
+          />
+          @if (showError(accountInfo.get('confirmPassword')) || (accountInfo.errors?.['passwordMismatch'] && accountInfo.get('confirmPassword')?.touched)) {
+            <div class="invalid-feedback d-block">
+              @if (accountInfo.get('confirmPassword')?.errors?.['required']) { <div>Please confirm your password.</div> }
+              @if (accountInfo.errors?.['passwordMismatch']) {
+                <div>Password and Confirm Password do not match.</div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-12">
+          <div class="form-check">
+            <input
+              id="termsAccepted"
+              type="checkbox"
+              class="form-check-input"
+              formControlName="termsAccepted"
+            />
+            <label for="termsAccepted" class="form-check-label small">
+              I accept the terms and conditions for submitting this job application.
+            </label>
+          </div>
+          @if (showError(accountInfo.get('termsAccepted'))) {
+            <div class="invalid-feedback d-block">You must accept the terms and conditions.</div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <button type="submit" class="btn btn-primary btn-lg px-4 fw-semibold" [disabled]="applicationForm.invalid">
+        Submit Application
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-lg px-4" (click)="clearForm()">
+        Clear Form
+      </button>
+    </div>
+  </form>
+
+  <!-- Live Form State Inspector demonstrating Reactive Forms properties -->
+  <div class="card card-elevated bg-light p-3 small">
+    <h3 class="h6 fw-bold mb-2">Form Status Inspector (Reactive Forms Properties)</h3>
+    <div class="d-flex flex-wrap gap-2 mb-2">
+      <span class="badge" [ngClass]="applicationForm.valid ? 'bg-success' : 'bg-secondary'">
+        valid: {{ applicationForm.valid }}
+      </span>
+      <span class="badge" [ngClass]="applicationForm.invalid ? 'bg-danger' : 'bg-secondary'">
+        invalid: {{ applicationForm.invalid }}
+      </span>
+      <span class="badge text-bg-light border">touched: {{ applicationForm.touched }}</span>
+      <span class="badge text-bg-light border">untouched: {{ applicationForm.untouched }}</span>
+      <span class="badge text-bg-light border">dirty: {{ applicationForm.dirty }}</span>
+      <span class="badge text-bg-light border">pristine: {{ applicationForm.pristine }}</span>
+    </div>
+    <details>
+      <summary class="fw-semibold text-primary">Preview getRawValue() &amp; errors (passwords masked)</summary>
+      <pre class="mt-2 mb-0 bg-white p-2 rounded border">{{ getMaskedPreview() | json }}</pre>
+      <div class="mt-2"><strong>Root errors:</strong> {{ applicationForm.errors | json }}</div>
+    </details>
+  </div>
+</section>
