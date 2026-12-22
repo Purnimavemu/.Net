@@ -1,0 +1,146 @@
+<section class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Explore TV Shows</h1>
+      <p class="text-muted mb-0">
+        @if (activeSearchTerm()) {
+          Showing search results for <strong>"{{ activeSearchTerm() }}"</strong>
+        } @else {
+          Live catalog fetched from TVmaze API
+        }
+      </p>
+    </div>
+
+    <form (ngSubmit)="onSearch()" class="d-flex gap-2 search-form">
+      <input
+        type="search"
+        class="form-control form-control-sm"
+        name="searchQuery"
+        placeholder="Search shows (e.g. batman)"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+        aria-label="Search TV shows"
+      />
+      <button type="submit" class="btn btn-primary btn-sm px-3">Search</button>
+    </form>
+  </div>
+
+  <!-- Filters Card -->
+  <div class="card border-0 shadow-sm p-3 mb-4 bg-white">
+    <div class="row g-2 align-items-end">
+      <div class="col-6 col-md-3 col-lg-2">
+        <label for="langFilter" class="form-label small fw-semibold mb-1">Language</label>
+        <select
+          id="langFilter"
+          class="form-select form-select-sm"
+          [ngModel]="selectedLanguage()"
+          (ngModelChange)="selectedLanguage.set($event)"
+        >
+          <option value="All">All</option>
+          @for (lang of languages(); track lang) {
+            <option [value]="lang">{{ lang }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-3">
+        <label for="genreFilter" class="form-label small fw-semibold mb-1">Genre</label>
+        <select
+          id="genreFilter"
+          class="form-select form-select-sm"
+          [ngModel]="selectedGenre()"
+          (ngModelChange)="selectedGenre.set($event)"
+        >
+          <option value="All">All</option>
+          @for (genre of genres(); track genre) {
+            <option [value]="genre">{{ genre }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <label for="ratingFilter" class="form-label small fw-semibold mb-1">Min Rating</label>
+        <select
+          id="ratingFilter"
+          class="form-select form-select-sm"
+          [ngModel]="selectedMinRating()"
+          (ngModelChange)="selectedMinRating.set($event)"
+        >
+          <option value="0">Any Rating</option>
+          <option value="9">9+ (Outstanding)</option>
+          <option value="8">8+ (Excellent)</option>
+          <option value="6">6+ (Good)</option>
+        </select>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-3">
+        <label for="statusFilter" class="form-label small fw-semibold mb-1">Status</label>
+        <select
+          id="statusFilter"
+          class="form-select form-select-sm"
+          [ngModel]="selectedStatus()"
+          (ngModelChange)="selectedStatus.set($event)"
+        >
+          <option value="All">All</option>
+          @for (status of statuses(); track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-12 col-lg-2 d-grid">
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="clearSearchAndFilters()">
+          Clear All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  @if (loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading TV shows...</span>
+      </div>
+      <p class="text-muted small mt-2 mb-0">Loading TV shows...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger d-flex flex-wrap justify-content-between align-items-center gap-2" role="alert">
+      <span>{{ errorMessage() }}</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="onSearch()">
+        Retry
+      </button>
+    </div>
+  } @else if (filteredShows().length === 0) {
+    <div class="alert alert-info text-center py-4">
+      <h2 class="h5 fw-bold mb-2">No Shows Found</h2>
+      <p class="mb-3">Try a different search keyword or reset your filters.</p>
+      <button type="button" class="btn btn-primary btn-sm" (click)="clearSearchAndFilters()">
+        Show All TV Shows
+      </button>
+    </div>
+  } @else {
+    <div class="d-flex justify-content-between align-items-center mb-3 small text-muted">
+      <span>
+        Showing <strong>{{ displayedShows().length }}</strong> of
+        <strong>{{ filteredShows().length }}</strong> shows
+      </span>
+    </div>
+
+    <div class="row g-4">
+      @for (show of displayedShows(); track show.id) {
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+          <app-show-card [show]="show" />
+        </div>
+      }
+    </div>
+
+    @if (displayedShows().length < filteredShows().length) {
+      <div class="text-center mt-4">
+        <button type="button" class="btn btn-outline-primary px-4" (click)="loadMore()">
+          Load More Shows
+        </button>
+      </div>
+    }
+  }
+</section>

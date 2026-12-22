@@ -1,0 +1,86 @@
+<section class="container py-4">
+  <div class="mb-3">
+    <a routerLink="/shows" class="btn btn-outline-secondary btn-sm">&larr; Back to TV Shows</a>
+  </div>
+
+  @if (loading()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading show details...</span>
+      </div>
+      <p class="text-muted small mt-2 mb-0">Loading show details...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage() }}</div>
+  } @else if (show(); as s) {
+    <div class="card border-0 shadow-sm overflow-hidden bg-white">
+      <div class="row g-0">
+        <div class="col-12 col-md-4 bg-light d-flex align-items-center justify-content-center">
+          <img
+            [src]="s.image?.original || s.image?.medium || '/images/no-image.svg'"
+            [alt]="s.name + ' poster'"
+            class="details-poster w-100"
+          />
+        </div>
+        <div class="col-12 col-md-8">
+          <div class="card-body p-4 d-flex flex-column h-100">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <span class="badge text-bg-primary">{{ s.status | showStatus }}</span>
+              <span class="badge text-bg-light border">
+                {{ s.rating.average !== null ? (s.rating.average | number: '1.1-1') : '—' }}
+                ({{ s.rating.average | ratingStatus }})
+              </span>
+            </div>
+
+            <h1 class="h2 fw-bold mb-2">{{ s.name }}</h1>
+            <p class="text-primary fw-medium mb-3">{{ s.genres | genreFormat }}</p>
+            <p class="text-secondary mb-4">{{ s.summary | shortDescription: 600 }}</p>
+
+            <div class="row g-3 small mb-4">
+              <div class="col-6 col-lg-3">
+                <div class="p-2 rounded bg-light h-100">
+                  <span class="text-muted d-block">Language</span>
+                  <strong>{{ s.language || 'Unknown' }}</strong>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="p-2 rounded bg-light h-100">
+                  <span class="text-muted d-block">Runtime</span>
+                  <strong>{{ (s.runtime ?? s.averageRuntime) | runtimeFormat }}</strong>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="p-2 rounded bg-light h-100">
+                  <span class="text-muted d-block">Premiered</span>
+                  <strong>{{ s.premiered ? (s.premiered | date: 'dd-MM-yyyy') : 'TBA' }}</strong>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="p-2 rounded bg-light h-100">
+                  <span class="text-muted d-block">Status</span>
+                  <strong>{{ s.status | showStatus }}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-auto d-flex flex-wrap gap-2">
+              <a [routerLink]="['/shows', s.id, 'episodes']" class="btn btn-primary fw-semibold">
+                View Episodes
+              </a>
+              @if (s.officialSite) {
+                <a
+                  [href]="s.officialSite"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-dark"
+                >
+                  Official Website
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>

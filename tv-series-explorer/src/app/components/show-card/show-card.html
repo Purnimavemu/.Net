@@ -1,0 +1,36 @@
+<div class="card h-100 shadow-sm border-0 card-hover overflow-hidden">
+  <div class="position-relative">
+    <img
+      [src]="show.image?.medium || '/images/no-image.svg'"
+      [alt]="show.name + ' poster'"
+      class="card-img-top show-poster"
+    />
+    <span class="badge position-absolute top-0 end-0 m-2" [ngClass]="getStatusBadgeClass()">
+      {{ show.status | showStatus }}
+    </span>
+  </div>
+
+  <div class="card-body d-flex flex-column">
+    <h3 class="h5 card-title fw-bold mb-1">{{ show.name }}</h3>
+    <p class="small text-muted mb-2">{{ show.language || 'Unknown Language' }}</p>
+    <p class="small text-primary fw-medium mb-3">{{ show.genres | genreFormat }}</p>
+
+    <div class="d-flex justify-content-between small mb-3 py-2 px-2 bg-light rounded">
+      <div>
+        <span class="text-muted d-block">Rating</span>
+        <strong>
+          {{ show.rating.average !== null ? (show.rating.average | number: '1.1-1') : '—' }}
+          ({{ show.rating.average | ratingStatus }})
+        </strong>
+      </div>
+      <div class="text-end">
+        <span class="text-muted d-block">Runtime</span>
+        <strong>{{ (show.runtime ?? show.averageRuntime) | runtimeFormat }}</strong>
+      </div>
+    </div>
+
+    <a [routerLink]="['/shows', show.id]" class="btn btn-primary btn-sm mt-auto w-100 fw-semibold">
+      View Details
+    </a>
+  </div>
+</div>
