@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="Monsoon Letters poster">
+  <defs><linearGradient id="m2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#134e4a"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+  <rect width="360" height="200" fill="url(#m2)"/>
+  <path d="M235 45l18-10 18 10v30l-18 10-18-10z" fill="#fef3c7" fill-opacity="0.25"/>
+  <line x1="210" y1="20" x2="195" y2="75" stroke="#bae6fd" stroke-width="2" stroke-opacity="0.5"/>
+  <line x1="245" y1="15" x2="230" y2="70" stroke="#bae6fd" stroke-width="2" stroke-opacity="0.5"/>
+  <line x1="290" y1="25" x2="275" y2="80" stroke="#bae6fd" stroke-width="2" stroke-opacity="0.5"/>
+  <text x="24" y="128" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#ffffff">MONSOON</text>
+  <text x="24" y="156" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#fde68a">LETTERS</text>
+  <text x="24" y="180" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2" fill="#e0f2fe">ROMANTIC DRAMA</text>
+</svg>

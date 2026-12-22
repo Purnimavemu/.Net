@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-label="Kaveri Echoes poster">
+  <defs><linearGradient id="m4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b0764"/><stop offset="100%" stop-color="#be123c"/></linearGradient></defs>
+  <rect width="360" height="200" fill="url(#m4)"/>
+  <path d="M210 120c25-20 55-20 80 0s45 20 70 0" fill="none" stroke="#fda4af" stroke-width="4" stroke-opacity="0.6"/>
+  <rect x="248" y="34" width="38" height="58" rx="4" fill="#fce7f3" fill-opacity="0.22"/>
+  <text x="24" y="128" font-family="system-ui,sans-serif" font-size="22" font-weight="800" fill="#ffffff">KAVERI</text>
+  <text x="24" y="156" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#fda4af">ECHOES</text>
+  <text x="24" y="180" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2" fill="#f3e8ff">HISTORICAL MYSTERY</text>
+</svg>

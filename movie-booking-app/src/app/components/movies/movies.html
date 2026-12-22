@@ -1,0 +1,86 @@
+<section id="movies" class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Movie Ticket Booking</h1>
+      <p class="text-muted mb-0">
+        Filter by language or status, hover cards to highlight, and book available seats.
+      </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <div>
+        <label for="languageFilter" class="form-label small fw-semibold mb-1">Language</label>
+        <select
+          id="languageFilter"
+          class="form-select form-select-sm"
+          [ngModel]="selectedLanguage()"
+          (ngModelChange)="selectedLanguage.set($event)"
+        >
+          <option value="All">All Languages</option>
+          <!-- Available languages rendered with *ngFor -->
+          <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="statusFilter" class="form-label small fw-semibold mb-1">Status</label>
+        <select
+          id="statusFilter"
+          class="form-select form-select-sm"
+          [ngModel]="selectedStatus()"
+          (ngModelChange)="selectedStatus.set($event)"
+        >
+          <option value="All">All Statuses</option>
+          <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+        </select>
+      </div>
+
+      <div class="d-flex align-items-end">
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="resetFilters()">
+          Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Alert -->
+  <div *ngIf="bookingMessage()" class="alert alert-success alert-dismissible d-flex justify-content-between align-items-center" role="alert">
+    <span>{{ bookingMessage() }}</span>
+    <button type="button" class="btn-close" aria-label="Close" (click)="clearMessage()"></button>
+  </div>
+
+  <!-- Movies Grid using *ngFor -->
+  <div *ngIf="filteredMovies().length > 0; else noMovies" class="row g-4">
+    <div *ngFor="let movie of filteredMovies()" class="col-12 col-md-6 col-xl-4">
+      <app-movie-card
+        [movie]="movie"
+        (book)="onBookMovie($event)"
+        (inspect)="onInspectMovie($event)"
+      />
+    </div>
+  </div>
+
+  <!-- Empty State using *ngIf else -->
+  <ng-template #noMovies>
+    <div class="alert alert-info text-center py-4">
+      <h2 class="h5 fw-bold mb-2">No Movies Found</h2>
+      <p class="mb-3">Try adjusting your language or status filter.</p>
+      <button type="button" class="btn btn-primary btn-sm" (click)="resetFilters()">
+        Show All Movies
+      </button>
+    </div>
+  </ng-template>
+
+  <!-- Debug Panel using built-in json pipe -->
+  <div *ngIf="selectedMovie() as movie" class="card mt-4 border-secondary-subtle shadow-sm">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <span class="fw-semibold">Selected Movie Debug Info (<code>json</code> pipe)</span>
+      <button type="button" class="btn btn-outline-light btn-sm" (click)="clearSelectedMovie()">
+        Close
+      </button>
+    </div>
+    <div class="card-body bg-light">
+      <pre class="mb-0 small">{{ movie | json }}</pre>
+    </div>
+  </div>
+</section>

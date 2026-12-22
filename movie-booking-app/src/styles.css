@@ -1,0 +1,16 @@
+html,
+body {
+  height: 100%;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.movie-card {
+  border-radius: 0.9rem;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+}
